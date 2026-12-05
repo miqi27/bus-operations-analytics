@@ -1,0 +1,105 @@
+table fleet_options
+	lineageTag: bdfd0ffc-2841-5fdf-9f11-1b1b43c9d196
+
+	column option
+		dataType: string
+		lineageTag: d64d8d4b-2ebc-5b05-84ed-1e44f23b9e12
+		summarizeBy: none
+		sourceColumn: option
+
+	column left_behind_per_day
+		dataType: int64
+		formatString: #,0
+		lineageTag: 06c4738b-2b20-52e4-9eca-c25222b5a2e4
+		summarizeBy: none
+		sourceColumn: left_behind_per_day
+
+	column reduction_per_day
+		dataType: int64
+		formatString: #,0
+		lineageTag: aa1a7247-9704-5cb5-9d11-ac15b57f1c67
+		summarizeBy: none
+		sourceColumn: reduction_per_day
+
+	column reduction_pct
+		dataType: double
+		lineageTag: 50d373c1-2b06-5fe7-ae18-818e7332ebe7
+		summarizeBy: none
+		sourceColumn: reduction_pct
+
+	column max_load_factor_R01_R02
+		dataType: double
+		lineageTag: e2a79acd-d2fd-5c0f-ac04-f1314a75c081
+		summarizeBy: none
+		sourceColumn: max_load_factor_R01_R02
+
+	column extra_vehicles
+		dataType: int64
+		formatString: #,0
+		lineageTag: acb03124-7215-54d5-aaa6-d08e8140718f
+		summarizeBy: none
+		sourceColumn: extra_vehicles
+
+	column replaced_vehicles
+		dataType: int64
+		formatString: #,0
+		lineageTag: ee3b7776-9d8f-56aa-8568-eca78a45b6d5
+		summarizeBy: none
+		sourceColumn: replaced_vehicles
+
+	column peak_drivers
+		dataType: int64
+		formatString: #,0
+		lineageTag: c2800fef-fef6-58bc-b0ba-3b7bcbef5a06
+		summarizeBy: none
+		sourceColumn: peak_drivers
+
+	column extra_peak_drivers
+		dataType: int64
+		formatString: #,0
+		lineageTag: ac1bbf9a-5b93-5c2e-bc04-46f455b4b5ca
+		summarizeBy: none
+		sourceColumn: extra_peak_drivers
+
+	column extra_driver_headcount
+		dataType: int64
+		formatString: #,0
+		lineageTag: f070b7a7-b73b-59ac-9575-75375cea84c5
+		summarizeBy: none
+		sourceColumn: extra_driver_headcount
+
+	column transfers_per_day
+		dataType: double
+		lineageTag: 53e514c4-a432-5406-ab22-84f6c5516e13
+		summarizeBy: none
+		sourceColumn: transfers_per_day
+
+	column deadhead_hours_per_day
+		dataType: int64
+		formatString: #,0
+		lineageTag: f2934e35-b46d-5adb-94ae-d60ba74ca89d
+		summarizeBy: none
+		sourceColumn: deadhead_hours_per_day
+
+	column capex_vnd_estimate
+		dataType: int64
+		formatString: #,0
+		lineageTag: 369b8b3c-c029-57a3-8b37-05ee443cdecc
+		summarizeBy: none
+		sourceColumn: capex_vnd_estimate
+
+	column note
+		dataType: string
+		lineageTag: 52662c4c-9cb1-57bd-9fe6-d99aa458ae35
+		summarizeBy: none
+		sourceColumn: note
+
+	partition fleet_options = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(FolderPath & "fleet_options.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"option", type text}, {"left_behind_per_day", Int64.Type}, {"reduction_per_day", Int64.Type}, {"reduction_pct", type number}, {"max_load_factor_R01_R02", type number}, {"extra_vehicles", Int64.Type}, {"replaced_vehicles", Int64.Type}, {"peak_drivers", Int64.Type}, {"extra_peak_drivers", Int64.Type}, {"extra_driver_headcount", Int64.Type}, {"transfers_per_day", type number}, {"deadhead_hours_per_day", Int64.Type}, {"capex_vnd_estimate", Int64.Type}, {"note", type text}}, "en-US")
+				in
+				    Typed

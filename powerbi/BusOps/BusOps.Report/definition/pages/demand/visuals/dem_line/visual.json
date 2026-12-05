@@ -1,0 +1,90 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.2.0/schema.json",
+  "name": "dem_line",
+  "position": {
+    "x": 20,
+    "y": 95,
+    "z": 0,
+    "width": 820,
+    "height": 605
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_calendar"
+                    }
+                  },
+                  "Property": "date"
+                }
+              },
+              "queryRef": "dim_calendar.date",
+              "nativeQueryRef": "date"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_hourly"
+                    }
+                  },
+                  "Property": "Total Demand"
+                }
+              },
+              "queryRef": "fact_hourly.Total Demand",
+              "nativeQueryRef": "Total Demand"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "forecast"
+                    }
+                  },
+                  "Property": "Forecast Demand"
+                }
+              },
+              "queryRef": "forecast.Forecast Demand",
+              "nativeQueryRef": "Forecast Demand"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Actual demand (Jun-Nov) vs forecast (1-7 Dec), per day'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

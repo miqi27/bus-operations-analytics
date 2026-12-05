@@ -4,6 +4,8 @@
 
 Tạo lại các bảng: `python run_all.py` (bước cuối là `export_powerbi.py`).
 
+**Dự án Power BI có sẵn:** `BusOps/BusOps.pbip` (mô hình TMDL + báo cáo PBIR 4 trang: Overview, Demand & Forecast, Operations & Schedule, Drivers & Fleet), sinh bởi `python powerbi/build_pbip.py`. Mô hình đã có sẵn quan hệ, bảng ngày, locale en-US và các measure (Load Factor, On-time %, Left Behind, Left Behind per Day, Revenue, Weekly Revenue, Drivers Needed, Cost per Day, OT Hours per Driver, MAPE %). Tham số `FolderPath` phải là đường dẫn tuyệt đối tới thư mục `powerbi/` (Power Query không nhận đường dẫn tương đối): chạy `python powerbi/build_pbip.py --local`, hoặc mở file rồi sửa ở Transform data → Edit parameters, sau đó Refresh. Không commit đường dẫn máy cá nhân. Trong dự án, measure `Passengers`/`Demand` đổi tên thành `Total Passengers`/`Total Demand` vì Power BI không cho measure trùng tên cột (không phân biệt hoa thường). Bảng thứ 10 `forecast_metrics` (MAPE theo mô hình × tuyến, có dòng TOTAL) không nối với `dim_route`.
+
 ## Nạp dữ liệu
 
 Get Data → Text/CSV, chọn từng file trong `powerbi/`. Các file dùng UTF-8, ngày dạng `YYYY-MM-DD`, số thập phân dùng dấu chấm. Nếu máy đặt vùng là Tiếng Việt, ở Power Query hãy đổi kiểu cột số và ngày bằng **Using Locale… → English (United States)**; nếu không, `1.5` có thể bị hiểu thành 15.

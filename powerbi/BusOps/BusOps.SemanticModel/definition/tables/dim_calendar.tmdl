@@ -1,0 +1,76 @@
+table dim_calendar
+	lineageTag: 14b24387-83b9-5911-b70d-b091e7a5782e
+	dataCategory: Time
+
+	column date
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		lineageTag: b21030a5-2ff6-57be-b604-c82d3d54bf9a
+		summarizeBy: none
+		sourceColumn: date
+
+	column weekday
+		dataType: int64
+		formatString: #,0
+		lineageTag: 8d59cb46-b60b-5683-ab6c-af2dd396746a
+		summarizeBy: none
+		sourceColumn: weekday
+
+	column weekday_name
+		dataType: string
+		lineageTag: df387c46-64f6-57be-a77c-65a144b5dc76
+		summarizeBy: none
+		sourceColumn: weekday_name
+		sortByColumn: weekday
+
+	column is_weekend
+		dataType: int64
+		formatString: #,0
+		lineageTag: 061a3b72-a260-5da2-ad40-d1dfc4a2785a
+		summarizeBy: none
+		sourceColumn: is_weekend
+
+	column is_rain
+		dataType: int64
+		formatString: #,0
+		lineageTag: 20ecad7e-a1c6-53a4-86a8-eb61a929c7e3
+		summarizeBy: none
+		sourceColumn: is_rain
+
+	column is_holiday
+		dataType: int64
+		formatString: #,0
+		lineageTag: 7cbb8ecf-9435-51a0-a403-d986651c36ba
+		summarizeBy: none
+		sourceColumn: is_holiday
+
+	column month
+		dataType: string
+		lineageTag: 00dace49-b676-5332-8733-e3b87c540bef
+		summarizeBy: none
+		sourceColumn: month
+
+	column week_start
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 220f27d4-1334-58bf-8a6c-672ca6226008
+		summarizeBy: none
+		sourceColumn: week_start
+
+	column is_forecast_period
+		dataType: int64
+		formatString: #,0
+		lineageTag: 8fc84f64-366d-51f0-bb92-c950ef36d864
+		summarizeBy: none
+		sourceColumn: is_forecast_period
+
+	partition dim_calendar = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(FolderPath & "dim_calendar.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"date", type date}, {"weekday", Int64.Type}, {"weekday_name", type text}, {"is_weekend", Int64.Type}, {"is_rain", Int64.Type}, {"is_holiday", Int64.Type}, {"month", type text}, {"week_start", type date}, {"is_forecast_period", Int64.Type}}, "en-US")
+				in
+				    Typed

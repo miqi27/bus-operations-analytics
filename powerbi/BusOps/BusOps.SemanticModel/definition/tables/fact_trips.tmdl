@@ -1,0 +1,144 @@
+table fact_trips
+	lineageTag: 536329f4-7b1b-5b9a-af4d-0cc517d40920
+
+	measure 'Total Passengers' = SUM ( fact_trips[passengers] )
+		formatString: #,0
+		lineageTag: f3dc932d-6b2b-51c2-ac57-8f6ff06925ce
+
+	measure 'Seats Offered' = SUM ( fact_trips[capacity] )
+		formatString: #,0
+		lineageTag: 5c433872-8923-50eb-982d-f817788972c8
+
+	measure 'Load Factor' = DIVIDE ( [Total Passengers], [Seats Offered] )
+		formatString: 0.0%
+		lineageTag: 56f0685d-e295-5ad9-b7df-9097308fa4b4
+
+	measure 'On-time %' = AVERAGE ( fact_trips[on_time] )
+		formatString: 0.0%
+		lineageTag: a20cedc5-2c81-5f9c-a956-d638d5b6d2f4
+
+	measure 'Left Behind' = SUM ( fact_trips[left_behind] )
+		formatString: #,0
+		lineageTag: 5d0c5860-7202-538f-a889-f02a85020be5
+
+	measure 'Left Behind per Day' = DIVIDE ( [Left Behind], DISTINCTCOUNT ( fact_trips[date] ) )
+		formatString: #,0
+		lineageTag: a7f33050-f803-5910-9eb0-8e57f617de02
+
+	measure 'Revenue' = SUM ( fact_trips[revenue_vnd] )
+		formatString: #,0
+		lineageTag: d5cf88e5-1589-50f3-80c2-3304288c2848
+
+	measure 'Weekly Revenue' = IF ( DISTINCTCOUNT ( fact_trips[date] ) = 7, [Revenue] )
+		formatString: #,0
+		lineageTag: 5e96b8d7-3611-597e-be35-4206c34884f7
+
+	column trip_id
+		dataType: int64
+		formatString: #,0
+		lineageTag: 125fbc06-e992-527d-9f6a-a19f38a5f337
+		summarizeBy: none
+		sourceColumn: trip_id
+
+	column date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		isHidden
+		lineageTag: 0fdb7da3-88bd-510e-acf6-7f3d35faca11
+		summarizeBy: none
+		sourceColumn: date
+
+	column route_id
+		dataType: string
+		isHidden
+		lineageTag: 45c0c36c-1fdd-5715-9182-83540ec0ed13
+		summarizeBy: none
+		sourceColumn: route_id
+
+	column hour
+		dataType: int64
+		formatString: #,0
+		lineageTag: fefd2d4d-3002-5cf5-91ff-e87e80034748
+		summarizeBy: none
+		sourceColumn: hour
+
+	column scheduled_departure
+		dataType: string
+		lineageTag: 3beb50bf-5945-5f28-be3e-a39e4c3fed9a
+		summarizeBy: none
+		sourceColumn: scheduled_departure
+
+	column actual_departure
+		dataType: string
+		lineageTag: e0c1f93e-0e3e-5c47-8bd6-698564cda653
+		summarizeBy: none
+		sourceColumn: actual_departure
+
+	column delay_min
+		dataType: double
+		lineageTag: 4f60377c-c92a-5037-a38a-1889eb2d02f6
+		summarizeBy: none
+		sourceColumn: delay_min
+
+	column on_time
+		dataType: int64
+		formatString: #,0
+		lineageTag: f7197b5f-908c-54ae-81a4-47784112590a
+		summarizeBy: none
+		sourceColumn: on_time
+
+	column passengers
+		dataType: int64
+		formatString: #,0
+		lineageTag: e31c6569-e8e0-5ce5-aad4-b9b8bc04468a
+		summarizeBy: none
+		sourceColumn: passengers
+
+	column left_behind
+		dataType: int64
+		formatString: #,0
+		lineageTag: 1a5d8c32-4939-50f5-a14f-fb62b9f64cf5
+		summarizeBy: none
+		sourceColumn: left_behind
+
+	column revenue_vnd
+		dataType: int64
+		formatString: #,0
+		lineageTag: 1ca39cc5-f520-525e-9a6f-5ac1a67d0898
+		summarizeBy: none
+		sourceColumn: revenue_vnd
+
+	column capacity
+		dataType: int64
+		formatString: #,0
+		lineageTag: 325aff10-34b0-5b96-9dac-178ad36c61d0
+		summarizeBy: none
+		sourceColumn: capacity
+
+	column fuel_liters
+		dataType: double
+		lineageTag: c0e0ddf3-da72-5791-b549-69343ff4608e
+		summarizeBy: none
+		sourceColumn: fuel_liters
+
+	column vehicle_id
+		dataType: string
+		lineageTag: 6a6fcb7e-42b5-522a-af82-9ba9e88045fa
+		summarizeBy: none
+		sourceColumn: vehicle_id
+
+	column driver_id
+		dataType: string
+		lineageTag: c50a2395-37af-56a5-8bca-0cc7fe0d04ca
+		summarizeBy: none
+		sourceColumn: driver_id
+
+	partition fact_trips = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(FolderPath & "fact_trips.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"trip_id", Int64.Type}, {"date", type date}, {"route_id", type text}, {"hour", Int64.Type}, {"scheduled_departure", type text}, {"actual_departure", type text}, {"delay_min", type number}, {"on_time", Int64.Type}, {"passengers", Int64.Type}, {"left_behind", Int64.Type}, {"revenue_vnd", Int64.Type}, {"capacity", Int64.Type}, {"fuel_liters", type number}, {"vehicle_id", type text}, {"driver_id", type text}}, "en-US")
+				in
+				    Typed

@@ -65,6 +65,7 @@ def main():
         "shift_comparison": pd.read_csv(OUT / "plan_comparison.csv"),
         "driver_pool": pd.read_csv(OUT / "driver_pool.csv"),
         "fleet_options": pd.read_csv(OUT / "fleet_options.csv"),
+        "forecast_metrics": pd.read_csv(OUT / "forecast_metrics.csv"),   # route_id có cả TOTAL: không nối dim_route
     }
     # Tự kiểm tra khoá: mọi ngày/tuyến trong bảng sự kiện đều có trong bảng chiều.
     for name in ("fact_trips", "fact_hourly", "forecast", "schedule_proposal"):

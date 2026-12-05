@@ -1,0 +1,72 @@
+table dim_route
+	lineageTag: d0b5eb9c-fadf-5ffb-919d-6b95bd053212
+
+	column route_id
+		dataType: string
+		lineageTag: e5a807b1-435a-5a71-9b47-2488badcb9b7
+		summarizeBy: none
+		sourceColumn: route_id
+
+	column route_name
+		dataType: string
+		lineageTag: 26ec2c02-1296-5725-8f76-fb712042f597
+		summarizeBy: none
+		sourceColumn: route_name
+
+	column length_km
+		dataType: double
+		lineageTag: c997a99e-772b-5afe-be9b-be2b270651a1
+		summarizeBy: none
+		sourceColumn: length_km
+
+	column num_stops
+		dataType: int64
+		formatString: #,0
+		lineageTag: 5e20cfd6-2421-5eb2-b199-1f458af84f3d
+		summarizeBy: none
+		sourceColumn: num_stops
+
+	column fare_vnd
+		dataType: int64
+		formatString: #,0
+		lineageTag: 2c83954b-4228-5b93-a68a-10e8449f76f3
+		summarizeBy: none
+		sourceColumn: fare_vnd
+
+	column capacity
+		dataType: int64
+		formatString: #,0
+		lineageTag: eacc80b2-75ba-5c1e-b55d-9ac4f04c3d50
+		summarizeBy: none
+		sourceColumn: capacity
+
+	column fleet
+		dataType: int64
+		formatString: #,0
+		lineageTag: f50460a6-2804-5297-9019-335912b70ee2
+		summarizeBy: none
+		sourceColumn: fleet
+
+	column drivers
+		dataType: int64
+		formatString: #,0
+		lineageTag: 99888b17-5914-5d37-a2be-09a7d9c29185
+		summarizeBy: none
+		sourceColumn: drivers
+
+	column trips_per_day
+		dataType: int64
+		formatString: #,0
+		lineageTag: 98e68b6c-ea6c-543f-8d0c-c224d99a9e4f
+		summarizeBy: none
+		sourceColumn: trips_per_day
+
+	partition dim_route = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(FolderPath & "dim_route.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"route_id", type text}, {"route_name", type text}, {"length_km", type number}, {"num_stops", Int64.Type}, {"fare_vnd", Int64.Type}, {"capacity", Int64.Type}, {"fleet", Int64.Type}, {"drivers", Int64.Type}, {"trips_per_day", Int64.Type}}, "en-US")
+				in
+				    Typed

@@ -1,0 +1,44 @@
+table forecast
+	lineageTag: b5a7a606-0557-55bf-83e1-d094a580f607
+
+	measure 'Forecast Demand' = SUM ( forecast[forecast_demand] )
+		formatString: #,0
+		lineageTag: c68b0cd0-8225-56b6-8a92-c4d0c67839c5
+
+	column date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		isHidden
+		lineageTag: 87ba1c05-97dc-5a0f-a61f-12b05ab7437c
+		summarizeBy: none
+		sourceColumn: date
+
+	column hour
+		dataType: int64
+		formatString: #,0
+		lineageTag: 9beca6e8-7642-58ac-8989-91779a7d8d80
+		summarizeBy: none
+		sourceColumn: hour
+
+	column route_id
+		dataType: string
+		isHidden
+		lineageTag: fa97c478-cb8c-506d-b847-70b9064d8ff6
+		summarizeBy: none
+		sourceColumn: route_id
+
+	column forecast_demand
+		dataType: double
+		lineageTag: 32ff134e-716f-5146-93a5-a683a4ff343b
+		summarizeBy: none
+		sourceColumn: forecast_demand
+
+	partition forecast = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(FolderPath & "forecast.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"date", type date}, {"hour", Int64.Type}, {"route_id", type text}, {"forecast_demand", type number}}, "en-US")
+				in
+				    Typed

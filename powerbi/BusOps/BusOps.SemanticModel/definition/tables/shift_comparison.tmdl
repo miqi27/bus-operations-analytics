@@ -1,0 +1,92 @@
+table shift_comparison
+	lineageTag: f1ae7467-aa18-5155-b7d6-e4f85d87b9e5
+
+	measure 'Drivers Needed' = AVERAGEX ( VALUES ( shift_comparison[date] ), CALCULATE ( SUM ( shift_comparison[drivers] ) ) )
+		formatString: #,0
+		lineageTag: 6839c856-9cfc-5c95-9fa1-bf778e00cfa9
+
+	measure 'Cost per Day' = AVERAGEX ( VALUES ( shift_comparison[date] ), CALCULATE ( SUM ( shift_comparison[cost] ) ) )
+		formatString: #,0.0
+		lineageTag: 8db7ca5f-11e1-5d1c-9730-622478e19858
+
+	measure 'OT Hours per Driver' = AVERAGE ( shift_comparison[ot_hours_per_driver_month] )
+		formatString: #,0.0
+		lineageTag: e07d842d-d5e6-5341-a3e6-8fca9b3e8c76
+
+	column date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		isHidden
+		lineageTag: fa1a4725-9364-5df2-bffc-0e37b7f51c4b
+		summarizeBy: none
+		sourceColumn: date
+
+	column plan
+		dataType: string
+		lineageTag: dcfe06b3-b92c-5726-889f-114ad0fe3441
+		summarizeBy: none
+		sourceColumn: plan
+
+	column drivers
+		dataType: int64
+		formatString: #,0
+		lineageTag: 94caf351-028f-5295-82d7-8709852bc80c
+		summarizeBy: none
+		sourceColumn: drivers
+
+	column paid_hours
+		dataType: int64
+		formatString: #,0
+		lineageTag: 5cca7426-2455-5a38-8a22-e459475d74fb
+		summarizeBy: none
+		sourceColumn: paid_hours
+
+	column overtime_hours
+		dataType: int64
+		formatString: #,0
+		lineageTag: 3851aa1d-6ae9-5c5f-8792-839c822c5339
+		summarizeBy: none
+		sourceColumn: overtime_hours
+
+	column ot_hours_per_driver_month
+		dataType: double
+		lineageTag: b7b9b474-d0dc-51fb-9f4e-7c5d6f0c3071
+		summarizeBy: none
+		sourceColumn: ot_hours_per_driver_month
+
+	column ot_cap_month
+		dataType: int64
+		formatString: #,0
+		lineageTag: f86793b6-0477-55a8-b716-f75e47579e88
+		summarizeBy: none
+		sourceColumn: ot_cap_month
+
+	column idle_hours
+		dataType: int64
+		formatString: #,0
+		lineageTag: 3422f052-1288-534f-bcb7-a89a1e7101d3
+		summarizeBy: none
+		sourceColumn: idle_hours
+
+	column cost
+		dataType: double
+		lineageTag: bf87da6c-d435-5bf7-aa71-04e6985737cc
+		summarizeBy: none
+		sourceColumn: cost
+
+	column pct_hours_covered
+		dataType: int64
+		formatString: #,0
+		lineageTag: 45de254e-c48e-5d65-9a7d-0573e7bb381f
+		summarizeBy: none
+		sourceColumn: pct_hours_covered
+
+	partition shift_comparison = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(FolderPath & "shift_comparison.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"date", type date}, {"plan", type text}, {"drivers", Int64.Type}, {"paid_hours", Int64.Type}, {"overtime_hours", Int64.Type}, {"ot_hours_per_driver_month", type number}, {"ot_cap_month", Int64.Type}, {"idle_hours", Int64.Type}, {"cost", type number}, {"pct_hours_covered", Int64.Type}}, "en-US")
+				in
+				    Typed

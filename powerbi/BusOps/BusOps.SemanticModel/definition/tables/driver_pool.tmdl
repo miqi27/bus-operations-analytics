@@ -1,0 +1,70 @@
+table driver_pool
+	lineageTag: f3034095-8b3d-5410-bba4-6e55e2901f2f
+
+	column level
+		dataType: string
+		lineageTag: ab174451-ca2c-5966-acb7-2dfbad62c713
+		summarizeBy: none
+		sourceColumn: level
+
+	column working_per_day
+		dataType: int64
+		formatString: #,0
+		lineageTag: 560db589-27c4-5aa3-a730-cbf649ef1613
+		summarizeBy: none
+		sourceColumn: working_per_day
+
+	column driver_pool
+		dataType: int64
+		formatString: #,0
+		lineageTag: db2cdcd3-b669-5d29-af08-1b8151bf1c67
+		summarizeBy: none
+		sourceColumn: driver_pool
+
+	column vs_current_103
+		dataType: int64
+		formatString: #,0
+		lineageTag: 838381ea-3673-5590-b0b6-0888107ddff4
+		summarizeBy: none
+		sourceColumn: vs_current_103
+
+	column ot_hours_per_driver_month
+		dataType: double
+		lineageTag: 4096df04-bf5f-5063-90f4-1be32c702fdc
+		summarizeBy: none
+		sourceColumn: ot_hours_per_driver_month
+
+	column extra_vehicles
+		dataType: int64
+		formatString: #,0
+		lineageTag: 21cdb551-43ce-5d9f-90b0-20981a23b825
+		summarizeBy: none
+		sourceColumn: extra_vehicles
+
+	column cost_per_day
+		dataType: double
+		lineageTag: d2d3d5c9-627d-55df-a2cc-53b5d71ec245
+		summarizeBy: none
+		sourceColumn: cost_per_day
+
+	column cost_vs_hien_trang
+		dataType: double
+		lineageTag: 000b7794-9162-5dd9-926f-1816e3564310
+		summarizeBy: none
+		sourceColumn: cost_vs_hien_trang
+
+	column extra_vehicles_by_route
+		dataType: string
+		lineageTag: 35682c84-2cd5-5306-9e96-e83936b40935
+		summarizeBy: none
+		sourceColumn: extra_vehicles_by_route
+
+	partition driver_pool = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(FolderPath & "driver_pool.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"level", type text}, {"working_per_day", Int64.Type}, {"driver_pool", Int64.Type}, {"vs_current_103", Int64.Type}, {"ot_hours_per_driver_month", type number}, {"extra_vehicles", Int64.Type}, {"cost_per_day", type number}, {"cost_vs_hien_trang", type number}, {"extra_vehicles_by_route", type text}}, "en-US")
+				in
+				    Typed

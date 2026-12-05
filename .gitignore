@@ -17,3 +17,7 @@ Thumbs.db
 desktop.ini
 .vscode/
 .idea/
+
+# Power BI Desktop local files
+powerbi/**/.pbi/cache.abf
+powerbi/**/localSettings.json

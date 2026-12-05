@@ -1,0 +1,116 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.2.0/schema.json",
+  "name": "dem_mape",
+  "position": {
+    "x": 860,
+    "y": 95,
+    "z": 0,
+    "width": 400,
+    "height": 605
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "forecast_metrics"
+                    }
+                  },
+                  "Property": "model"
+                }
+              },
+              "queryRef": "forecast_metrics.model",
+              "nativeQueryRef": "model"
+            }
+          ]
+        },
+        "Columns": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "forecast_metrics"
+                    }
+                  },
+                  "Property": "route_id"
+                }
+              },
+              "queryRef": "forecast_metrics.route_id",
+              "nativeQueryRef": "route_id"
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "forecast_metrics"
+                    }
+                  },
+                  "Property": "MAPE %"
+                }
+              },
+              "queryRef": "forecast_metrics.MAPE %",
+              "nativeQueryRef": "MAPE %"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "subTotals": [
+        {
+          "properties": {
+            "rowSubtotals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "columnSubtotals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'MAPE % by model (test 17-30 Nov)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

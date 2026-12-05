@@ -1,0 +1,35 @@
+relationship a2c59e65-6729-562b-83a2-80ef5f5a733f
+	fromColumn: fact_trips.date
+	toColumn: dim_calendar.date
+
+relationship af50de5c-8d11-5342-b97b-cf80af19e1c0
+	fromColumn: fact_hourly.date
+	toColumn: dim_calendar.date
+
+relationship aba50bbb-f961-59f7-b37b-0616ea5eba0b
+	fromColumn: forecast.date
+	toColumn: dim_calendar.date
+
+relationship 24c76297-16dd-5d00-91d0-26ae21c00113
+	fromColumn: schedule_proposal.date
+	toColumn: dim_calendar.date
+
+relationship 4522a798-276f-5a21-8197-a654cd149fd7
+	fromColumn: shift_comparison.date
+	toColumn: dim_calendar.date
+
+relationship e70a88ad-a1d6-55b8-a690-0144f2806cb1
+	fromColumn: fact_trips.route_id
+	toColumn: dim_route.route_id
+
+relationship 6d25cc67-2960-55a6-98da-fae272ff16b1
+	fromColumn: fact_hourly.route_id
+	toColumn: dim_route.route_id
+
+relationship 40ff9c49-6554-57fe-b9ac-3814fbf0a702
+	fromColumn: forecast.route_id
+	toColumn: dim_route.route_id
+
+relationship 4ca77d09-9b7f-55d8-9e4a-9ce1fc0747f9
+	fromColumn: schedule_proposal.route_id
+	toColumn: dim_route.route_id

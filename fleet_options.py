@@ -110,10 +110,15 @@ def main():
     fleet = inputs[1].set_index("route_id").fleet
     cap = inputs[1].set_index("route_id").capacity
 
-    base = st.build(inputs=inputs)
+    own = st.build(inputs=inputs)
+    # Mốc so sánh = lịch cố định hiện tại (cùng con số với phase1.py), không phải lịch theo dự báo.
+    base = own.assign(trips_proposed=own.trips_current,
+                      left_behind=(own.forecast_demand - own.trips_current * own.capacity).clip(lower=0))
     base_lb = base.left_behind.sum() / base.date.nunique()
     base_peak = peak_vehicles(base).max()
-    rows = [summarize("0_hien_tai_doi_xe_rieng", base, base_lb, base_peak,
+    rows = [summarize("0_hien_tai_lich_co_dinh", base, base_lb, base_peak,
+                      note="Lịch cố định hiện tại, đội xe riêng từng tuyến"),
+            summarize("0b_lich_du_bao_doi_xe_rieng", own, base_lb, base_peak,
                       note="Đội xe riêng từng tuyến, lịch theo dự báo (staffing.py)")]
 
     a, moves, _ = reallocate(inputs)

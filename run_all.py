@@ -1,5 +1,5 @@
 """Chạy toàn bộ quy trình từ đầu: sinh dữ liệu -> SQL -> dự báo -> nhu cầu xe/tài xế -> xếp ca -> phương án
-đội xe -> Giai đoạn 1 -> hình -> Excel -> Power BI. Dừng ngay khi một bước lỗi.
+đội xe -> Giai đoạn 1 -> hình -> Excel -> Power BI (bảng CSV và dự án .pbip). Dừng ngay khi một bước lỗi.
 
 Chạy: python run_all.py   (khoảng 5 phút; forecast.py và optimize_shifts.py lâu nhất)
 """
@@ -10,7 +10,8 @@ import time
 from pathlib import Path
 
 STEPS = ["generate_data.py", "run_sql.py", "forecast.py", "staffing.py", "optimize_shifts.py",
-         "fleet_options.py", "phase1.py", "make_figures.py", "excel_solver_mini.py", "export_powerbi.py"]
+         "fleet_options.py", "phase1.py", "make_figures.py", "excel_solver_mini.py", "export_powerbi.py",
+         "powerbi/build_pbip.py"]
 
 
 def main():

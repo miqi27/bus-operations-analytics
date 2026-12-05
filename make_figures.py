@@ -62,13 +62,14 @@ def shift_coverage(staff, cov):
 
 def options(fleet, phase1):
     """Khách bị bỏ lại/ngày và vốn đầu tư theo phương án."""
-    labels = {"0_hien_tai_doi_xe_rieng": "Forecast timetable,\nown-route fleets",
+    labels = {"0_hien_tai_lich_co_dinh": "Current timetable",
+              "0b_lich_du_bao_doi_xe_rieng": "Forecast timetable,\nown-route fleets",
               "a_dieu_xe_giua_tuyen": "Phase 1: shared fleet\n(20-min deadhead)",
               "b_them_xe_R01_R02": "Buy 22 buses\n(R01/R02)",
               "c_xe_lon_R01_R02": "Larger buses\n(R01/R02, 33 replaced)"}
-    rows = [("Current timetable", phase1.left_behind_per_day.iloc[0], 0.0)] + \
-           [(labels[o], lb, cap / 1e9) for o, lb, cap in zip(fleet.option, fleet.left_behind_per_day,
-                                                              fleet.capex_vnd_estimate)]
+    assert fleet.left_behind_per_day.iloc[0] == phase1.left_behind_per_day.iloc[0]   # một mốc hiện trạng chung
+    rows = [(labels[o], lb, cap / 1e9) for o, lb, cap in zip(fleet.option, fleet.left_behind_per_day,
+                                                             fleet.capex_vnd_estimate)]
     fig, ax = plt.subplots(figsize=(10, 3.8))
     names, lbs, capex = zip(*rows)
     bars = ax.barh(names[::-1], lbs[::-1], color=["tab:blue" if c == 0 else "tab:orange" for c in capex[::-1]])

@@ -1,0 +1,4 @@
+expression FolderPath = "C:\bus-sim\powerbi\" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: a0e588dc-8e90-53eb-ab0d-a823eabe78bc
+
+	annotation PBI_ResultType = Text

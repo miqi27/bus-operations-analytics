@@ -1,0 +1,59 @@
+table fact_hourly
+	lineageTag: 045c1eb3-002e-5f37-b016-ca50a2428353
+
+	measure 'Total Demand' = SUM ( fact_hourly[demand] )
+		formatString: #,0
+		lineageTag: 604600dd-d4b6-5d55-9246-e57fddd8b18b
+
+	column date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		isHidden
+		lineageTag: ad9b742e-402e-50fa-808a-88e3fc760c46
+		summarizeBy: none
+		sourceColumn: date
+
+	column hour
+		dataType: int64
+		formatString: #,0
+		lineageTag: 711bff7c-5a53-53d5-9be6-5334768add46
+		summarizeBy: none
+		sourceColumn: hour
+
+	column route_id
+		dataType: string
+		isHidden
+		lineageTag: 58396a1a-bff1-587f-9085-33d3784aea1f
+		summarizeBy: none
+		sourceColumn: route_id
+
+	column boarded
+		dataType: int64
+		formatString: #,0
+		lineageTag: 3bfc5733-ae8d-5cfc-9381-2110fd20d3f5
+		summarizeBy: none
+		sourceColumn: boarded
+
+	column left_behind
+		dataType: int64
+		formatString: #,0
+		lineageTag: 52f4f0d2-b3ec-5780-8908-6c06ff67349a
+		summarizeBy: none
+		sourceColumn: left_behind
+
+	column demand
+		dataType: int64
+		formatString: #,0
+		lineageTag: a5f6fead-ff7e-50db-9c5b-0dd5d5ea957c
+		summarizeBy: none
+		sourceColumn: demand
+
+	partition fact_hourly = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(FolderPath & "fact_hourly.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"date", type date}, {"hour", Int64.Type}, {"route_id", type text}, {"boarded", Int64.Type}, {"left_behind", Int64.Type}, {"demand", Int64.Type}}, "en-US")
+				in
+				    Typed

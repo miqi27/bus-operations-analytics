@@ -1,0 +1,76 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.2.0/schema.json",
+  "name": "dri_drv",
+  "position": {
+    "x": 20,
+    "y": 95,
+    "z": 0,
+    "width": 400,
+    "height": 290
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "shift_comparison"
+                    }
+                  },
+                  "Property": "plan"
+                }
+              },
+              "queryRef": "shift_comparison.plan",
+              "nativeQueryRef": "plan"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "shift_comparison"
+                    }
+                  },
+                  "Property": "Drivers Needed"
+                }
+              },
+              "queryRef": "shift_comparison.Drivers Needed",
+              "nativeQueryRef": "Drivers Needed"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Drivers per day by plan'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

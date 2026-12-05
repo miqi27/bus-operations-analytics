@@ -1,0 +1,88 @@
+table schedule_proposal
+	lineageTag: ab93bf2d-ddaa-5a8b-aca6-75653220df7b
+
+	measure 'Trips Current' = SUM ( schedule_proposal[trips_current] )
+		formatString: #,0
+		lineageTag: b572176d-247b-5289-abdb-c334983d5793
+
+	measure 'Trips Proposed' = SUM ( schedule_proposal[trips_proposed] )
+		formatString: #,0
+		lineageTag: 5ccc3c15-06f8-5022-9752-1c878a32a1c2
+
+	column date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		isHidden
+		lineageTag: e374c309-b921-58d1-9f65-490bd86880e0
+		summarizeBy: none
+		sourceColumn: date
+
+	column route_id
+		dataType: string
+		isHidden
+		lineageTag: e2894780-1338-50bf-b28c-7a903713d286
+		summarizeBy: none
+		sourceColumn: route_id
+
+	column hour
+		dataType: int64
+		formatString: #,0
+		lineageTag: 7ef3d997-17f5-5428-9b3d-ab0dff1240fa
+		summarizeBy: none
+		sourceColumn: hour
+
+	column forecast_demand
+		dataType: double
+		lineageTag: 6c794da1-bb16-57f1-b6fc-5acb0d2a54f2
+		summarizeBy: none
+		sourceColumn: forecast_demand
+
+	column trips_current
+		dataType: int64
+		formatString: #,0
+		lineageTag: 55a49412-4136-533f-ac2c-35a92cf51b5d
+		summarizeBy: none
+		sourceColumn: trips_current
+
+	column trips_proposed
+		dataType: int64
+		formatString: #,0
+		lineageTag: 269126c2-41b6-5ea9-b67f-772b9e6512df
+		summarizeBy: none
+		sourceColumn: trips_proposed
+
+	column seats_current
+		dataType: int64
+		formatString: #,0
+		lineageTag: 5e7ed20b-638b-57cf-a25d-cfd3b1336964
+		summarizeBy: none
+		sourceColumn: seats_current
+
+	column seats_proposed
+		dataType: int64
+		formatString: #,0
+		lineageTag: 954626e6-e1c6-56d4-a800-eca4d9ac469c
+		summarizeBy: none
+		sourceColumn: seats_proposed
+
+	column load_factor_before
+		dataType: double
+		lineageTag: d9408078-f4aa-5172-8831-b2ff2fe7a5d6
+		summarizeBy: none
+		sourceColumn: load_factor_before
+
+	column load_factor_after
+		dataType: double
+		lineageTag: de97a047-9aa3-5f34-b3d8-553d7fb57852
+		summarizeBy: none
+		sourceColumn: load_factor_after
+
+	partition schedule_proposal = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(FolderPath & "schedule_proposal.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"date", type date}, {"route_id", type text}, {"hour", Int64.Type}, {"forecast_demand", type number}, {"trips_current", Int64.Type}, {"trips_proposed", Int64.Type}, {"seats_current", Int64.Type}, {"seats_proposed", Int64.Type}, {"load_factor_before", type number}, {"load_factor_after", type number}}, "en-US")
+				in
+				    Typed
