@@ -1,4 +1,4 @@
-﻿level,working_per_day,driver_pool,vs_current_103,ot_hours_per_driver_month,extra_vehicles,cost_per_day,cost_vs_hien_trang,extra_vehicles_by_route
-i_lich_hien_tai_OT_trong_tran,104,128,25,39.2,0,133.4,-8.0,
-tham_chieu_lich_de_xuat_doi_xe_hien_tai,130,160,57,0.0,0,121.4,-20.0,
-ii_lich_de_xuat_cho_het_khach,161,198,95,0.0,28,150.1,8.7,"R01 +14, R02 +8, R03 +3, R04 +3"
+﻿level,working_per_day,driver_pool,vs_current_103,ot_hours_per_driver_month,extra_vehicles,cost_per_day,cost_vs_hien_trang,extra_vehicles_by_route,level_label,level_order
+i_lich_hien_tai_OT_trong_tran,104,128,25,39.2,0,133.4,-8.0,,"Current timetable, OT within cap",0
+tham_chieu_lich_de_xuat_doi_xe_hien_tai,130,160,57,0.0,0,121.4,-20.0,,"Proposed timetable, current fleet",1
+ii_lich_de_xuat_cho_het_khach,161,198,95,0.0,28,150.1,8.7,"R01 +14, R02 +8, R03 +3, R04 +3",Serve all demand (full service),2

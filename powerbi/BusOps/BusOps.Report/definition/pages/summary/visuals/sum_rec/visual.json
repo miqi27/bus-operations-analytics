@@ -1,0 +1,89 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.2.0/schema.json",
+  "name": "sum_rec",
+  "position": {
+    "x": 24,
+    "y": 628,
+    "z": 0,
+    "width": 1232,
+    "height": 76
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Recommendation   ",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1A9E8F",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Start Phase 1 now: optimised rota (split shifts at most 30%) and about 15 bus transfers a day at the peaks. Hire the 63 extra drivers in waves. Decide on Phase 2 (22 buses for R01/R02, about 66 bn VND) once December demand is confirmed.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#1F2A44"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E3F4F1'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

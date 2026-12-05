@@ -13,6 +13,9 @@ table shift_comparison
 		formatString: #,0.0
 		lineageTag: e07d842d-d5e6-5341-a3e6-8fca9b3e8c76
 
+	measure 'Plan Colour' = SWITCH ( SELECTEDVALUE ( shift_comparison[plan] ), "1_hien_trang", "#D64550", "3_toi_uu", "#1A9E8F", "#8C99AD" )
+		lineageTag: f6d6272d-2585-56d9-90ae-792eb16a2be0
+
 	column date
 		dataType: dateTime
 		formatString: yyyy-mm-dd
@@ -81,12 +84,26 @@ table shift_comparison
 		summarizeBy: none
 		sourceColumn: pct_hours_covered
 
+	column plan_label
+		dataType: string
+		lineageTag: 157b17fb-97d1-5f6e-99cd-5f2ff55fc4ba
+		summarizeBy: none
+		sourceColumn: plan_label
+		sortByColumn: plan_order
+
+	column plan_order
+		dataType: int64
+		formatString: #,0
+		lineageTag: 016de429-aa5d-51db-b782-1c0bece4db86
+		summarizeBy: none
+		sourceColumn: plan_order
+
 	partition shift_comparison = m
 		mode: import
 		source =
 				let
 				    Source = Csv.Document(File.Contents(FolderPath & "shift_comparison.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
 				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
-				    Typed = Table.TransformColumnTypes(Promoted, {{"date", type date}, {"plan", type text}, {"drivers", Int64.Type}, {"paid_hours", Int64.Type}, {"overtime_hours", Int64.Type}, {"ot_hours_per_driver_month", type number}, {"ot_cap_month", Int64.Type}, {"idle_hours", Int64.Type}, {"cost", type number}, {"pct_hours_covered", Int64.Type}}, "en-US")
+				    Typed = Table.TransformColumnTypes(Promoted, {{"date", type date}, {"plan", type text}, {"drivers", Int64.Type}, {"paid_hours", Int64.Type}, {"overtime_hours", Int64.Type}, {"ot_hours_per_driver_month", type number}, {"ot_cap_month", Int64.Type}, {"idle_hours", Int64.Type}, {"cost", type number}, {"pct_hours_covered", Int64.Type}, {"plan_label", type text}, {"plan_order", Int64.Type}}, "en-US")
 				in
 				    Typed

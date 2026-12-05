@@ -1,6 +1,17 @@
 table fleet_options
 	lineageTag: bdfd0ffc-2841-5fdf-9f11-1b1b43c9d196
 
+	measure 'Left Behind per Day (Option)' = SUM ( fleet_options[left_behind_per_day] )
+		formatString: #,0
+		lineageTag: 4d0a4114-e9a3-5ae1-91ee-990f7aafad3d
+
+	measure 'Capex (bn VND)' = DIVIDE ( SUM ( fleet_options[capex_vnd_estimate] ), 1e9 )
+		formatString: #,0
+		lineageTag: cb1c2cf5-f545-52e6-839d-571a0a68e756
+
+	measure 'Option Colour' = SWITCH ( SELECTEDVALUE ( fleet_options[option] ), "0_hien_tai_lich_co_dinh", "#D64550", "a_dieu_xe_giua_tuyen", "#1A9E8F", "#8C99AD" )
+		lineageTag: c1fde076-3290-543c-ae26-1b1d639d01fb
+
 	column option
 		dataType: string
 		lineageTag: d64d8d4b-2ebc-5b05-84ed-1e44f23b9e12
@@ -94,12 +105,26 @@ table fleet_options
 		summarizeBy: none
 		sourceColumn: note
 
+	column option_label
+		dataType: string
+		lineageTag: f4707165-8978-5f3a-ae5e-27c0d181d5bd
+		summarizeBy: none
+		sourceColumn: option_label
+		sortByColumn: option_order
+
+	column option_order
+		dataType: int64
+		formatString: #,0
+		lineageTag: 66eca9e9-00a9-59f6-8db5-0ee95f8656ae
+		summarizeBy: none
+		sourceColumn: option_order
+
 	partition fleet_options = m
 		mode: import
 		source =
 				let
 				    Source = Csv.Document(File.Contents(FolderPath & "fleet_options.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
 				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
-				    Typed = Table.TransformColumnTypes(Promoted, {{"option", type text}, {"left_behind_per_day", Int64.Type}, {"reduction_per_day", Int64.Type}, {"reduction_pct", type number}, {"max_load_factor_R01_R02", type number}, {"extra_vehicles", Int64.Type}, {"replaced_vehicles", Int64.Type}, {"peak_drivers", Int64.Type}, {"extra_peak_drivers", Int64.Type}, {"extra_driver_headcount", Int64.Type}, {"transfers_per_day", type number}, {"deadhead_hours_per_day", Int64.Type}, {"capex_vnd_estimate", Int64.Type}, {"note", type text}}, "en-US")
+				    Typed = Table.TransformColumnTypes(Promoted, {{"option", type text}, {"left_behind_per_day", Int64.Type}, {"reduction_per_day", Int64.Type}, {"reduction_pct", type number}, {"max_load_factor_R01_R02", type number}, {"extra_vehicles", Int64.Type}, {"replaced_vehicles", Int64.Type}, {"peak_drivers", Int64.Type}, {"extra_peak_drivers", Int64.Type}, {"extra_driver_headcount", Int64.Type}, {"transfers_per_day", type number}, {"deadhead_hours_per_day", Int64.Type}, {"capex_vnd_estimate", Int64.Type}, {"note", type text}, {"option_label", type text}, {"option_order", Int64.Type}}, "en-US")
 				in
 				    Typed

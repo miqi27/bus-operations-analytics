@@ -29,12 +29,26 @@ table forecast_metrics
 		summarizeBy: none
 		sourceColumn: mape_pct
 
+	column model_label
+		dataType: string
+		lineageTag: cefdd2d8-cbcb-58d1-8d11-e750975dd814
+		summarizeBy: none
+		sourceColumn: model_label
+		sortByColumn: model_order
+
+	column model_order
+		dataType: int64
+		formatString: #,0
+		lineageTag: 50710d76-e16d-5fd9-880c-b1adb6553425
+		summarizeBy: none
+		sourceColumn: model_order
+
 	partition forecast_metrics = m
 		mode: import
 		source =
 				let
 				    Source = Csv.Document(File.Contents(FolderPath & "forecast_metrics.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
 				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
-				    Typed = Table.TransformColumnTypes(Promoted, {{"model", type text}, {"route_id", type text}, {"mae", type number}, {"mape_pct", type number}}, "en-US")
+				    Typed = Table.TransformColumnTypes(Promoted, {{"model", type text}, {"route_id", type text}, {"mae", type number}, {"mape_pct", type number}, {"model_label", type text}, {"model_order", Int64.Type}}, "en-US")
 				in
 				    Typed

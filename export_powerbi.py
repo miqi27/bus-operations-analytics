@@ -12,6 +12,28 @@ ROOT = Path(__file__).parent
 OUT, PBI = ROOT / "output", ROOT / "powerbi"
 WEEKDAY_VN = {1: "T2", 2: "T3", 3: "T4", 4: "T5", 5: "T6", 6: "T7", 7: "CN"}
 FORECAST_END = "2026-12-07"
+# Nhãn hiển thị tiếng Anh cho dashboard (mã gốc giữ nguyên để khớp output/*.csv); số thứ tự để sắp xếp.
+LABELS = {
+    "plan": {"1_hien_trang": "Current rota", "2_thu_cong_ca_lien": "Manual, continuous shifts",
+             "3_toi_uu": "Optimised rota"},
+    "option": {"0_hien_tai_lich_co_dinh": "Current timetable",
+               "0b_lich_du_bao_doi_xe_rieng": "Forecast timetable, own fleets",
+               "a_dieu_xe_giua_tuyen": "Phase 1: share buses", "b_them_xe_R01_R02": "Buy 22 buses (R01/R02)",
+               "c_xe_lon_R01_R02": "Larger buses (R01/R02)"},
+    "level": {"i_lich_hien_tai_OT_trong_tran": "Current timetable, OT within cap",
+              "tham_chieu_lich_de_xuat_doi_xe_hien_tai": "Proposed timetable, current fleet",
+              "ii_lich_de_xuat_cho_het_khach": "Serve all demand (full service)"},
+    "model": {"seasonal_naive": "Seasonal naive", "holt_winters": "Holt-Winters",
+              "sarimax_rain_known": "SARIMAX, rain known", "sarimax_rain_unknown": "SARIMAX, rain unknown (chosen)"},
+    "scenario": {"hien_trang": "Current", "giai_doan_1": "Phase 1"},
+}
+
+
+def label(df, col):
+    """Thêm cột <col>_label và <col>_order (thứ tự trong LABELS); mã lạ thì báo lỗi."""
+    m = LABELS[col]
+    assert df[col].isin(m.keys()).all(), set(df[col]) - set(m)
+    return df.assign(**{f"{col}_label": df[col].map(m), f"{col}_order": df[col].map(list(m).index)})
 
 
 def main():
@@ -62,10 +84,11 @@ def main():
                                  "month", "week_start", "is_forecast_period"]],
         "forecast": forecast,
         "schedule_proposal": sched,
-        "shift_comparison": pd.read_csv(OUT / "plan_comparison.csv"),
-        "driver_pool": pd.read_csv(OUT / "driver_pool.csv"),
-        "fleet_options": pd.read_csv(OUT / "fleet_options.csv"),
-        "forecast_metrics": pd.read_csv(OUT / "forecast_metrics.csv"),   # route_id có cả TOTAL: không nối dim_route
+        "shift_comparison": label(pd.read_csv(OUT / "plan_comparison.csv"), "plan"),
+        "driver_pool": label(pd.read_csv(OUT / "driver_pool.csv"), "level"),
+        "fleet_options": label(pd.read_csv(OUT / "fleet_options.csv"), "option"),
+        "forecast_metrics": label(pd.read_csv(OUT / "forecast_metrics.csv"), "model"),   # route_id có TOTAL: không nối
+        "phase1": label(pd.read_csv(OUT / "phase1.csv"), "scenario"),
     }
     # Tự kiểm tra khoá: mọi ngày/tuyến trong bảng sự kiện đều có trong bảng chiều.
     for name in ("fact_trips", "fact_hourly", "forecast", "schedule_proposal"):

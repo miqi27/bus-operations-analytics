@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.2.0/schema.json",
   "name": "dem_mape",
   "position": {
-    "x": 860,
-    "y": 95,
+    "x": 780,
+    "y": 108,
     "z": 0,
-    "width": 400,
-    "height": 605
+    "width": 476,
+    "height": 230
   },
   "visual": {
     "visualType": "pivotTable",
@@ -22,11 +22,12 @@
                       "Entity": "forecast_metrics"
                     }
                   },
-                  "Property": "model"
+                  "Property": "model_label"
                 }
               },
-              "queryRef": "forecast_metrics.model",
-              "nativeQueryRef": "model"
+              "queryRef": "forecast_metrics.model_label",
+              "nativeQueryRef": "model_label",
+              "displayName": "Model"
             }
           ]
         },
@@ -44,7 +45,8 @@
                 }
               },
               "queryRef": "forecast_metrics.route_id",
-              "nativeQueryRef": "route_id"
+              "nativeQueryRef": "route_id",
+              "displayName": "Route"
             }
           ]
         },
@@ -62,7 +64,8 @@
                 }
               },
               "queryRef": "forecast_metrics.MAPE %",
-              "nativeQueryRef": "MAPE %"
+              "nativeQueryRef": "MAPE %",
+              "displayName": "Error %"
             }
           ]
         }
@@ -104,7 +107,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'MAPE % by model (test 17-30 Nov)'"
+                  "Value": "'Forecast error % by model (test 17-30 Nov; lower is better)'"
                 }
               }
             }

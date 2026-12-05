@@ -1,0 +1,115 @@
+table phase1
+	lineageTag: 10eb1714-4d25-555f-b2ec-6a21c013c75b
+
+	measure 'Left Behind Today' = CALCULATE ( SUM ( phase1[left_behind_per_day] ), phase1[scenario] = "hien_trang" )
+		formatString: #,0
+		lineageTag: 7c4b31cd-ef63-5b2e-9b52-2b492a7250df
+
+	measure 'Left Behind Phase 1' = CALCULATE ( SUM ( phase1[left_behind_per_day] ), phase1[scenario] = "giai_doan_1" )
+		formatString: #,0
+		lineageTag: 74cc69aa-0551-59a5-9995-72e3c83ccda2
+
+	measure 'Driver Cost Phase 1' = CALCULATE ( SUM ( phase1[cost_per_day] ), phase1[scenario] = "giai_doan_1" )
+		formatString: #,0.0
+		lineageTag: 662f4409-b2d5-5b40-a275-7be42764b210
+
+	measure 'Driver Pool Phase 1' = CALCULATE ( SUM ( phase1[driver_pool] ), phase1[scenario] = "giai_doan_1" )
+		formatString: #,0
+		lineageTag: 13330f27-31e2-57b5-84f0-b984c143325d
+
+	measure 'OT Phase 1' = CALCULATE ( SUM ( phase1[ot_hours_per_driver_month] ), phase1[scenario] = "giai_doan_1" )
+		formatString: #,0
+		lineageTag: 1e521fb1-f77b-5f1b-95ee-1f3e5da8b2af
+
+	measure 'Transfers Phase 1' = CALCULATE ( SUM ( phase1[transfers_per_day] ), phase1[scenario] = "giai_doan_1" )
+		formatString: #,0
+		lineageTag: d25943c6-5eab-5b1c-a4fd-499befc9f199
+
+	column scenario
+		dataType: string
+		lineageTag: 32738117-058a-5213-b720-1f52d91ed308
+		summarizeBy: none
+		sourceColumn: scenario
+
+	column working_per_day
+		dataType: int64
+		formatString: #,0
+		lineageTag: 4113c88b-5136-58bb-b6f4-b98a673c7689
+		summarizeBy: none
+		sourceColumn: working_per_day
+
+	column driver_pool
+		dataType: int64
+		formatString: #,0
+		lineageTag: 8548eda0-e784-5e31-9c8e-aa638c545479
+		summarizeBy: none
+		sourceColumn: driver_pool
+
+	column cost_per_day
+		dataType: double
+		lineageTag: ca6b8a95-acda-5eec-a948-988fef4aaad6
+		summarizeBy: none
+		sourceColumn: cost_per_day
+
+	column ot_hours_per_driver_month
+		dataType: double
+		lineageTag: 03fa05c2-a101-5485-afb6-8d42160635c9
+		summarizeBy: none
+		sourceColumn: ot_hours_per_driver_month
+
+	column left_behind_per_day
+		dataType: int64
+		formatString: #,0
+		lineageTag: f1f0ef55-fe9b-579a-96dd-abf3e9c48cf9
+		summarizeBy: none
+		sourceColumn: left_behind_per_day
+
+	column extra_vehicles
+		dataType: int64
+		formatString: #,0
+		lineageTag: 3e75c8d5-8978-5f48-9582-0c24b7664809
+		summarizeBy: none
+		sourceColumn: extra_vehicles
+
+	column transfers_per_day
+		dataType: double
+		lineageTag: acf4ef0b-f5f3-588f-b8ff-026459bc73f1
+		summarizeBy: none
+		sourceColumn: transfers_per_day
+
+	column cost_vs_hien_trang
+		dataType: double
+		lineageTag: 99986261-ee44-542d-aeed-3852d8110c28
+		summarizeBy: none
+		sourceColumn: cost_vs_hien_trang
+
+	column left_behind_vs_hien_trang
+		dataType: int64
+		formatString: #,0
+		lineageTag: bf2e4ba0-065f-568d-8f96-79f00e3bf290
+		summarizeBy: none
+		sourceColumn: left_behind_vs_hien_trang
+
+	column scenario_label
+		dataType: string
+		lineageTag: 279ecf6c-103a-5989-9427-3164bec15301
+		summarizeBy: none
+		sourceColumn: scenario_label
+		sortByColumn: scenario_order
+
+	column scenario_order
+		dataType: int64
+		formatString: #,0
+		lineageTag: a199c9c1-911f-5982-8ca4-a1fb04788afd
+		summarizeBy: none
+		sourceColumn: scenario_order
+
+	partition phase1 = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(FolderPath & "phase1.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"scenario", type text}, {"working_per_day", Int64.Type}, {"driver_pool", Int64.Type}, {"cost_per_day", type number}, {"ot_hours_per_driver_month", type number}, {"left_behind_per_day", Int64.Type}, {"extra_vehicles", Int64.Type}, {"transfers_per_day", type number}, {"cost_vs_hien_trang", type number}, {"left_behind_vs_hien_trang", Int64.Type}, {"scenario_label", type text}, {"scenario_order", Int64.Type}}, "en-US")
+				in
+				    Typed

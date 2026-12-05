@@ -33,6 +33,18 @@ table fact_trips
 		formatString: #,0
 		lineageTag: 5e96b8d7-3611-597e-be35-4206c34884f7
 
+	measure 'Peak Load Factor' = CALCULATE ( [Load Factor], fact_trips[hour] IN { 6, 7, 8, 16, 17, 18 } )
+		formatString: 0%
+		lineageTag: 6fc622e7-c7a5-5e7b-bc74-207512f4197e
+
+	measure 'Off-peak Load Factor' = CALCULATE ( [Load Factor], NOT fact_trips[hour] IN { 6, 7, 8, 16, 17, 18 } )
+		formatString: 0%
+		lineageTag: 976e0c03-73d3-5b57-8720-afa9d076aff2
+
+	measure 'On-time % at Peak' = CALCULATE ( [On-time %], fact_trips[hour] IN { 6, 7, 8, 16, 17, 18 } )
+		formatString: 0%
+		lineageTag: 50a06a36-adaa-55a0-af32-e1c5bcbb110d
+
 	column trip_id
 		dataType: int64
 		formatString: #,0

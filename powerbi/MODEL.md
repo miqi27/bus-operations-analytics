@@ -4,7 +4,7 @@
 
 Tạo lại các bảng: `python run_all.py` (bước cuối là `export_powerbi.py`).
 
-**Dự án Power BI có sẵn:** `BusOps/BusOps.pbip` (mô hình TMDL + báo cáo PBIR 4 trang: Overview, Demand & Forecast, Operations & Schedule, Drivers & Fleet), sinh bởi `python powerbi/build_pbip.py`. Mô hình đã có sẵn quan hệ, bảng ngày, locale en-US và các measure (Load Factor, On-time %, Left Behind, Left Behind per Day, Revenue, Weekly Revenue, Drivers Needed, Cost per Day, OT Hours per Driver, MAPE %). Tham số `FolderPath` phải là đường dẫn tuyệt đối tới thư mục `powerbi/` (Power Query không nhận đường dẫn tương đối): chạy `python powerbi/build_pbip.py --local`, hoặc mở file rồi sửa ở Transform data → Edit parameters, sau đó Refresh. Không commit đường dẫn máy cá nhân. Trong dự án, measure `Passengers`/`Demand` đổi tên thành `Total Passengers`/`Total Demand` vì Power BI không cho measure trùng tên cột (không phân biệt hoa thường). Bảng thứ 10 `forecast_metrics` (MAPE theo mô hình × tuyến, có dòng TOTAL) không nối với `dim_route`.
+**Dự án Power BI có sẵn:** `BusOps/BusOps.pbip` (mô hình TMDL + báo cáo PBIR 5 trang kể chuyện: Summary, Where it breaks, Demand outlook, Fix now (Phase 1), Decision), sinh bởi `python powerbi/build_pbip.py`. Mô hình đã có sẵn quan hệ, bảng ngày, locale en-US và các measure (Load Factor, On-time %, Left Behind, Left Behind per Day, Revenue, Weekly Revenue, Drivers Needed, Cost per Day, OT Hours per Driver, MAPE %). Tham số `FolderPath` phải là đường dẫn tuyệt đối tới thư mục `powerbi/` (Power Query không nhận đường dẫn tương đối): chạy `python powerbi/build_pbip.py --local`, hoặc mở file rồi sửa ở Transform data → Edit parameters, sau đó Refresh. Không commit đường dẫn máy cá nhân. Trong dự án, measure `Passengers`/`Demand` đổi tên thành `Total Passengers`/`Total Demand` vì Power BI không cho measure trùng tên cột (không phân biệt hoa thường). Bảng thứ 10 `forecast_metrics` (MAPE theo mô hình × tuyến, có dòng TOTAL) không nối với `dim_route`.
 
 ## Nạp dữ liệu
 
@@ -90,29 +90,14 @@ Trips Added       = SUM ( schedule_proposal[trips_proposed] ) - SUM ( schedule_p
 
 Lưu ý: `Fuel vs Route %` chưa loại chính xe/tài xế đang xét khỏi trung bình tuyến (cách tính leave-one-out nằm trong `sql/analysis.sql`, truy vấn `fuel_deviation`), nên mức lệch hiện ra thấp hơn thực tế vài điểm %.
 
-## Bố cục dashboard (4 trang)
+## Bố cục dashboard (5 trang, kể theo câu chuyện)
 
-Slicer chung ở mọi trang: Tuyến (`dim_route[route_name]`), Tháng (`dim_calendar[month]`), Loại ngày (`is_weekend`). Dùng *Sync slicers* để giữ lựa chọn khi chuyển trang.
+Dự án `BusOps.pbip` đã dựng sẵn bố cục này. Mỗi trang trả lời một câu hỏi. Dải tiêu đề màu xanh đậm ghi bước của câu chuyện và kết luận của trang (số liệu trong câu do `build_pbip.py` tính từ CSV). Màu thống nhất: đỏ = vấn đề/hiện trạng, xanh ngọc = giải pháp/dự báo, xám = phương án khác, cam = rủi ro.
 
-**1. Tổng quan**
-- Hàng thẻ KPI: Passengers, Revenue (VND), Load Factor, On-time Rate, Left Behind %.
-- Đường: Passengers theo `week_start`, chia màu theo tuyến (xu hướng +5%, các tuần có ngày mưa sẽ trũng xuống).
-- Cột: Revenue theo tuyến; bên cạnh là bảng nhỏ tuyến × (Load Factor, On-time Rate, Left Behind).
+1. **Summary – vấn đề là gì, làm gì?** 4 thẻ (khách bị bỏ lại hôm nay và sau Giai đoạn 1, chi phí tài xế, số tài xế cần), cột ngang khách bị bỏ lại theo phương án, ô "How to read this report", ô khuyến nghị.
+2. **Where it breaks – hỏng ở đâu, lúc nào?** Thẻ load factor cao điểm/thấp điểm, đúng giờ cao điểm, khách bị bỏ lại/ngày; matrix tuyến × giờ tô màu; ô "Why it matters"; cột khách bị bỏ lại theo giờ; đường đúng giờ theo giờ. Có slicer tuyến và ngày.
+3. **Demand outlook – nhu cầu có tự giảm?** Đường nhu cầu thực tế và dự báo theo ngày; bảng MAPE theo mô hình × tuyến; ô "How far to trust the forecast". Có slicer.
+4. **Fix now (Phase 1) – sửa gì ngay?** 4 thẻ Giai đoạn 1; 3 cột so sánh ca (tài xế, chi phí, giờ OT; tô đỏ hiện trạng, xanh ngọc tối ưu); cột số chuyến hiện tại/đề xuất theo giờ; ô rủi ro tuyển dụng và cách giảm. Có slicer.
+5. **Decision – nên chi tiền cho gì?** Cột ngang khách bị bỏ lại và vốn đầu tư theo phương án; bảng phương án; bảng quy mô đội tài xế; ô quyết định và bước tiếp theo.
 
-**2. Nhu cầu & dự báo**
-- Heatmap (Matrix có tô màu theo giá trị): hàng `hour`, cột `weekday_name`, giá trị Demand. Thấy rõ cao điểm 6–8h, 16–18h và Chủ nhật vắng.
-- Đường: Demand theo ngày (06–11) nối tiếp Forecast Demand (01–07/12), lọc theo tuyến.
-- Cột chồng: Demand chia thành `boarded` và `left_behind` theo giờ, để thấy nhu cầu bị chặn ở giờ cao điểm.
-- Thẻ: MAPE của mô hình được chọn (nhập tay từ `output/forecast_metrics.csv`, hoặc nạp thêm file đó).
-
-**3. Vận hành & lịch chạy**
-- Matrix tuyến × giờ: On-time Rate (tô đỏ khi < 50%).
-- Cột nhóm: On-time Rain và On-time Dry theo tuyến; thẻ Rain Gap (pp).
-- Cột nhóm (`schedule_proposal`): `trips_current` và `trips_proposed` theo giờ, lọc theo ngày dự báo.
-- Đường: LF Current Plan và LF Proposed Plan theo giờ, kèm đường hằng 0,85 (mục tiêu) và 1,0 (đầy xe).
-
-**4. Tài xế & đội xe**
-- Cột nhóm (`shift_comparison`): `cost` theo `plan`, tách T3 / CN; tooltip hiện `drivers`, `overtime_hours`, `idle_hours`.
-- Bảng `driver_pool`: 2 mức quy mô đội tài xế so với 103 hiện có.
-- Cột (`fleet_options`): `left_behind_per_day` theo phương án; thẻ `capex_vnd_estimate` và `extra_driver_headcount`.
-- Cột: Fuel vs Route % theo `vehicle_id` (lọc Top N = 10), tô nổi bật những xe vượt +10%.
+Trang 1 và 5 là kết quả kịch bản (tuần dự báo 01–07/12), không phụ thuộc slicer nên không đặt slicer.

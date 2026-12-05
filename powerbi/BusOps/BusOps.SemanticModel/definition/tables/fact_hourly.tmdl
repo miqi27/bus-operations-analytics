@@ -5,6 +5,10 @@ table fact_hourly
 		formatString: #,0
 		lineageTag: 604600dd-d4b6-5d55-9246-e57fddd8b18b
 
+	measure 'Left Behind per Day (Hourly)' = DIVIDE ( SUM ( fact_hourly[left_behind] ), DISTINCTCOUNT ( fact_hourly[date] ) )
+		formatString: #,0
+		lineageTag: 812009e7-f059-5ec9-82e1-0863fcf0020e
+
 	column date
 		dataType: dateTime
 		formatString: yyyy-mm-dd

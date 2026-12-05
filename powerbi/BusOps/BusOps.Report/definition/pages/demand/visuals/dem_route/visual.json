@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.2.0/schema.json",
   "name": "dem_route",
   "position": {
-    "x": 760,
-    "y": 8,
-    "z": 0,
-    "width": 230,
-    "height": 70
+    "x": 816,
+    "y": 10,
+    "z": 2,
+    "width": 176,
+    "height": 74
   },
   "visual": {
     "visualType": "slicer",
@@ -26,7 +26,8 @@
                 }
               },
               "queryRef": "dim_route.route_id",
-              "nativeQueryRef": "route_id"
+              "nativeQueryRef": "route_id",
+              "displayName": "Route"
             }
           ]
         }

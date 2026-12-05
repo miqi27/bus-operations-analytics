@@ -9,6 +9,15 @@
         "report": "3.0.0",
         "page": "2.0.0"
       }
+    },
+    "customTheme": {
+      "name": "BusOpsTheme.json",
+      "type": "RegisteredResources",
+      "reportVersionAtImport": {
+        "visual": "2.2.0",
+        "report": "3.0.0",
+        "page": "2.0.0"
+      }
     }
   },
   "resourcePackages": [
@@ -20,6 +29,17 @@
           "name": "CY24SU10",
           "path": "BaseThemes/CY24SU10.json",
           "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "BusOpsTheme.json",
+          "path": "BusOpsTheme.json",
+          "type": "CustomTheme"
         }
       ]
     }

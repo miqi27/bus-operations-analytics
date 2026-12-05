@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.2.0/schema.json",
   "name": "dem_line",
   "position": {
-    "x": 20,
-    "y": 95,
+    "x": 24,
+    "y": 108,
     "z": 0,
-    "width": 820,
-    "height": 605
+    "width": 740,
+    "height": 596
   },
   "visual": {
     "visualType": "lineChart",
@@ -26,7 +26,8 @@
                 }
               },
               "queryRef": "dim_calendar.date",
-              "nativeQueryRef": "date"
+              "nativeQueryRef": "date",
+              "displayName": "Date"
             }
           ]
         },
@@ -44,7 +45,8 @@
                 }
               },
               "queryRef": "fact_hourly.Total Demand",
-              "nativeQueryRef": "Total Demand"
+              "nativeQueryRef": "Total Demand",
+              "displayName": "Actual"
             },
             {
               "field": {
@@ -58,11 +60,80 @@
                 }
               },
               "queryRef": "forecast.Forecast Demand",
-              "nativeQueryRef": "Forecast Demand"
+              "nativeQueryRef": "Forecast Demand",
+              "displayName": "Forecast"
             }
           ]
         }
       }
+    },
+    "objects": {
+      "categoryAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "legend": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Top'"
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "visualContainerObjects": {
       "title": [
@@ -78,7 +149,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Actual demand (Jun-Nov) vs forecast (1-7 Dec), per day'"
+                  "Value": "'Passengers per day: actual (Jun-Nov) and forecast (1-7 Dec). Dips are Sundays and rain days'"
                 }
               }
             }

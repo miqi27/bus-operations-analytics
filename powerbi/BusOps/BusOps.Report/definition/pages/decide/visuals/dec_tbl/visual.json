@@ -1,0 +1,182 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.2.0/schema.json",
+  "name": "dec_tbl",
+  "position": {
+    "x": 24,
+    "y": 422,
+    "z": 0,
+    "width": 820,
+    "height": 176
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fleet_options"
+                    }
+                  },
+                  "Property": "option_label"
+                }
+              },
+              "queryRef": "fleet_options.option_label",
+              "nativeQueryRef": "option_label",
+              "displayName": "Option"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fleet_options"
+                    }
+                  },
+                  "Property": "left_behind_per_day"
+                }
+              },
+              "queryRef": "fleet_options.left_behind_per_day",
+              "nativeQueryRef": "left_behind_per_day",
+              "displayName": "Left behind/day"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fleet_options"
+                    }
+                  },
+                  "Property": "reduction_pct"
+                }
+              },
+              "queryRef": "fleet_options.reduction_pct",
+              "nativeQueryRef": "reduction_pct",
+              "displayName": "Cut vs today %"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fleet_options"
+                    }
+                  },
+                  "Property": "extra_vehicles"
+                }
+              },
+              "queryRef": "fleet_options.extra_vehicles",
+              "nativeQueryRef": "extra_vehicles",
+              "displayName": "Extra buses"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fleet_options"
+                    }
+                  },
+                  "Property": "extra_driver_headcount"
+                }
+              },
+              "queryRef": "fleet_options.extra_driver_headcount",
+              "nativeQueryRef": "extra_driver_headcount",
+              "displayName": "Extra drivers"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fleet_options"
+                    }
+                  },
+                  "Property": "transfers_per_day"
+                }
+              },
+              "queryRef": "fleet_options.transfers_per_day",
+              "nativeQueryRef": "transfers_per_day",
+              "displayName": "Transfers/day"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fleet_options"
+                    }
+                  },
+                  "Property": "Capex (bn VND)"
+                }
+              },
+              "queryRef": "fleet_options.Capex (bn VND)",
+              "nativeQueryRef": "Capex (bn VND)",
+              "displayName": "Capex bn VND"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "fleet_options"
+                  }
+                },
+                "Property": "option_label"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Options side by side'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

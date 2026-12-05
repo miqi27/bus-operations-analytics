@@ -59,12 +59,26 @@ table driver_pool
 		summarizeBy: none
 		sourceColumn: extra_vehicles_by_route
 
+	column level_label
+		dataType: string
+		lineageTag: 0f8b2a16-262a-5fcf-80a9-7d6fce7b5672
+		summarizeBy: none
+		sourceColumn: level_label
+		sortByColumn: level_order
+
+	column level_order
+		dataType: int64
+		formatString: #,0
+		lineageTag: fcb679cf-e45b-5161-b4a4-06dba7a5b093
+		summarizeBy: none
+		sourceColumn: level_order
+
 	partition driver_pool = m
 		mode: import
 		source =
 				let
 				    Source = Csv.Document(File.Contents(FolderPath & "driver_pool.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
 				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
-				    Typed = Table.TransformColumnTypes(Promoted, {{"level", type text}, {"working_per_day", Int64.Type}, {"driver_pool", Int64.Type}, {"vs_current_103", Int64.Type}, {"ot_hours_per_driver_month", type number}, {"extra_vehicles", Int64.Type}, {"cost_per_day", type number}, {"cost_vs_hien_trang", type number}, {"extra_vehicles_by_route", type text}}, "en-US")
+				    Typed = Table.TransformColumnTypes(Promoted, {{"level", type text}, {"working_per_day", Int64.Type}, {"driver_pool", Int64.Type}, {"vs_current_103", Int64.Type}, {"ot_hours_per_driver_month", type number}, {"extra_vehicles", Int64.Type}, {"cost_per_day", type number}, {"cost_vs_hien_trang", type number}, {"extra_vehicles_by_route", type text}, {"level_label", type text}, {"level_order", Int64.Type}}, "en-US")
 				in
 				    Typed

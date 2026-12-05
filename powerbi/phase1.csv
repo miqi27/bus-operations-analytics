@@ -1,0 +1,3 @@
+﻿scenario,working_per_day,driver_pool,cost_per_day,ot_hours_per_driver_month,left_behind_per_day,extra_vehicles,transfers_per_day,cost_vs_hien_trang,left_behind_vs_hien_trang,scenario_label,scenario_order
+hien_trang,88,103,141.4,84.2,1509,0,0.0,0.0,0,Current,0
+giai_doan_1,135,166,125.9,0.0,268,0,14.9,-15.5,-1241,Phase 1,1

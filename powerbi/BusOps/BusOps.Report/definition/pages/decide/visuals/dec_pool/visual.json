@@ -1,0 +1,130 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.2.0/schema.json",
+  "name": "dec_pool",
+  "position": {
+    "x": 24,
+    "y": 606,
+    "z": 0,
+    "width": 820,
+    "height": 106
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "driver_pool"
+                    }
+                  },
+                  "Property": "level_label"
+                }
+              },
+              "queryRef": "driver_pool.level_label",
+              "nativeQueryRef": "level_label",
+              "displayName": "Driver pool scenario"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "driver_pool"
+                    }
+                  },
+                  "Property": "working_per_day"
+                }
+              },
+              "queryRef": "driver_pool.working_per_day",
+              "nativeQueryRef": "working_per_day",
+              "displayName": "Working/day"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "driver_pool"
+                    }
+                  },
+                  "Property": "driver_pool"
+                }
+              },
+              "queryRef": "driver_pool.driver_pool",
+              "nativeQueryRef": "driver_pool",
+              "displayName": "Pool"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "driver_pool"
+                    }
+                  },
+                  "Property": "vs_current_103"
+                }
+              },
+              "queryRef": "driver_pool.vs_current_103",
+              "nativeQueryRef": "vs_current_103",
+              "displayName": "vs 103 today"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "driver_pool"
+                    }
+                  },
+                  "Property": "cost_per_day"
+                }
+              },
+              "queryRef": "driver_pool.cost_per_day",
+              "nativeQueryRef": "cost_per_day",
+              "displayName": "Cost/day"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "driver_pool"
+                  }
+                },
+                "Property": "level_label"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
