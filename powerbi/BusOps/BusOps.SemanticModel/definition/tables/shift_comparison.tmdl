@@ -29,6 +29,7 @@ table shift_comparison
 		lineageTag: dcfe06b3-b92c-5726-889f-114ad0fe3441
 		summarizeBy: none
 		sourceColumn: plan
+		sortByColumn: plan_order
 
 	column drivers
 		dataType: int64

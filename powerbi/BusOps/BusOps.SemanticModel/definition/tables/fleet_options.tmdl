@@ -17,6 +17,7 @@ table fleet_options
 		lineageTag: d64d8d4b-2ebc-5b05-84ed-1e44f23b9e12
 		summarizeBy: none
 		sourceColumn: option
+		sortByColumn: option_order
 
 	column left_behind_per_day
 		dataType: int64

@@ -21,7 +21,8 @@ NS = uuid.UUID("6f1c2a6e-1b7e-4a51-9d0e-6b2f0c1d2e3f")
 SCHEMA = "https://developer.microsoft.com/json-schemas/fabric"
 
 TABLES = ["fact_trips", "fact_hourly", "dim_route", "dim_calendar", "forecast", "schedule_proposal",
-          "shift_comparison", "driver_pool", "fleet_options", "forecast_metrics", "phase1"]
+          "shift_comparison", "driver_pool", "fleet_options", "forecast_metrics", "phase1",
+          "glossary"]
 DATE_COLS = {"date", "week_start"}
 # Quan hệ (bảng nhiều, cột) -> (bảng một, cột); xem MODEL.md.
 RELS = [(t, "date", "dim_calendar", "date") for t in
@@ -124,8 +125,9 @@ def table_tmdl(name):
         out += [f"\t\tlineageTag: {tag(name, c)}", "\t\tsummarizeBy: none", f"\t\tsourceColumn: {c}"]
         if name == "dim_calendar" and c == "weekday_name":
             out.append("\t\tsortByColumn: weekday")
-        if c.endswith("_label") and c[:-6] + "_order" in df.columns:   # nhãn sắp theo thứ tự câu chuyện
-            out.append(f"\t\tsortByColumn: {c[:-6]}_order")
+        key = c[:-6] if c.endswith("_label") else c
+        if f"{key}_order" in df.columns and c != f"{key}_order":   # sắp theo thứ tự câu chuyện, không theo ABC
+            out.append(f"\t\tsortByColumn: {key}_order")
         out.append("")
     m = ["let",
          f'    Source = Csv.Document(File.Contents(FolderPath & "{name}.csv"), '
@@ -260,6 +262,17 @@ def chart_fmt(labels=True, legend=False, fill_measure=None):
 NO_TOTALS = {"total": [{"properties": {"totals": {"expr": {"Literal": {"Value": "false"}}}}}]}
 
 
+def target_line(value, label, shade=True):
+    """Đường mục tiêu nằm ngang trên biểu đồ cột/đường; tô vùng vượt mục tiêu."""
+    props = {"show": lit("true"), "value": lit(f"{value}D"), "displayName": lit(f"'{label}'"),
+             "lineColor": color(AMBER), "style": lit("'dashed'"), "transparency": lit("0D"),
+             "dataLabelShow": lit("true"), "dataLabelColor": color(AMBER), "dataLabelText": lit("'Name'"),
+             "dataLabelHorizontalPosition": lit("'right'"), "dataLabelVerticalPosition": lit("'above'")}
+    if shade:
+        props["shadeArea"] = lit("'after'")
+    return {"y1AxisReferenceLine": [{"properties": props, "selector": {"id": "1"}}]}
+
+
 def no_subtotals():
     return {"subTotals": [{"properties": {"rowSubtotals": lit("false"), "columnSubtotals": lit("false")}}]}
 
@@ -301,10 +314,11 @@ def facts():
 
 def pages(f):
     n = lambda v: f"{v:,.0f}"
-    plan_chart = lambda p, k, x, m, t: visual(
+    plan_chart = lambda p, k, x, m, t, extra=None: visual(
         f"{p}{k}", x, 234, 400, 230, "clusteredColumnChart",
         {"Category": [C("shift_comparison", "plan_label", "Rota")], "Y": [M("shift_comparison", m)]}, t,
-        objects=chart_fmt(fill_measure=("shift_comparison", "Plan Colour")), sort=("shift_comparison", "plan_label"))
+        objects={**chart_fmt(fill_measure=("shift_comparison", "Plan Colour")), **(extra or {})},
+        sort=("shift_comparison", "plan_label"))
     option_bar = lambda p, k, x, y, w, h, m, label, t: visual(
         f"{p}{k}", x, y, w, h, "clusteredBarChart",
         {"Category": [C("fleet_options", "option_label", "Option")], "Y": [M("fleet_options", m, label)]}, t,
@@ -331,7 +345,8 @@ def pages(f):
             [run("4  What can we fix now? ", 10, True), run("A new driver rota plus shared buses.", 10)],
             [run("5  What should we fund? ", 10, True), run("Fleet options, capex and drivers side by side.", 10)],
             [run("Colours: ", 9, True),
-             run("red = problem, teal = proposed fix, grey = other, orange = risk.", 9, col=MUTED)]],
+             run("red = problem, teal = proposed fix, grey = other, orange = risk.", 9, col=MUTED)],
+            [run("Terms and assumptions: ", 9, True), run("see the Glossary page.", 9, col=MUTED)]],
             bg="#FFFFFF"),
         textbox(f"{p}rec", 24, 628, 1232, 76, [
             [run("Recommendation   ", 11, True, TEAL),
@@ -360,10 +375,10 @@ def pages(f):
                  "at stops.", 10)],
             [run("So the fix is to move capacity to the peaks, not to add it everywhere.", 10, True)]],
             bg="#FBE9EB"),
-        visual(f"{p}lbh", 24, 498, 610, 206, "clusteredColumnChart",
-               {"Category": [C("fact_hourly", "hour", "Hour")],
-                "Y": [M("fact_hourly", "Left Behind per Day (Hourly)", "Left behind per day")]},
-               "Passengers left behind per day, by hour", objects=chart_fmt(labels=False)),
+        visual(f"{p}lfh", 24, 498, 610, 206, "lineChart",
+               {"Category": [C("fact_trips", "hour", "Hour")], "Y": [M("fact_trips", "Load Factor")]},
+               "Load factor by hour vs 85% planning target",
+               objects={**chart_fmt(labels=False), **target_line(0.85, "Target 85%")}),
         visual(f"{p}oth", 646, 498, 610, 206, "lineChart",
                {"Category": [C("fact_trips", "hour", "Hour")], "Y": [M("fact_trips", "On-time %")]},
                "On-time departures by hour", objects=chart_fmt(labels=False)),
@@ -405,7 +420,8 @@ def pages(f):
         card(f"{p}k4", 960, 108, 296, ("phase1", "Transfers Phase 1"), "Bus transfers between routes per day", SLATE),
         plan_chart(p, "drv", 24, "Drivers Needed", "Drivers working per day, by rota"),
         plan_chart(p, "cost", 440, "Cost per Day", "Driver cost per day, by rota (units)"),
-        plan_chart(p, "ot", 856, "OT Hours per Driver", "Overtime h per driver per month, by rota"),
+        plan_chart(p, "ot", 856, "OT Hours per Driver", "Overtime h per driver per month vs 40 h cap",
+                   target_line(40, "Cap 40 h")),
         visual(f"{p}trips", 24, 478, 820, 226, "clusteredColumnChart",
                {"Category": [C("schedule_proposal", "hour", "Hour")],
                 "Y": [M("schedule_proposal", "Trips Current", "Current timetable"),
@@ -455,9 +471,20 @@ def pages(f):
             [run(f"Larger buses reach the same result with no extra drivers, but cost about {f['big_capex']:.0f} bn "
                  "VND and need depot checks.", 9, col=MUTED)]], bg="#E3F4F1"),
     ]
+    glossary = lambda p: header(
+        p, "APPENDIX  ·  GLOSSARY", "What the numbers mean: definitions and assumptions behind every page.",
+        slicers=False) + [
+        visual(f"{p}tbl", 24, 108, 1232, 596, "tableEx",
+               {"Values": [C("glossary", "term", "Term"), C("glossary", "definition", "Definition"),
+                           C("glossary", "pages", "Used on page")]}, sort=("glossary", "term"),
+               objects={**NO_TOTALS, "values": [{"properties": {"wordWrap": lit("true"), "fontSize": lit("10D")}}],
+                        "columnHeaders": [{"properties": {"fontSize": lit("10D"), "bold": lit("true")}}],
+                        "columnWidth": [{"properties": {"value": lit(f"{w}D")}, "selector": {"metadata": f"glossary.{c}"}}
+                                        for c, w in (("term", 220), ("definition", 860), ("pages", 110))]}),
+    ]
     return [("summary", "1 Summary", summary), ("problem", "2 Where it breaks", problem),
             ("demand", "3 Demand outlook", demand), ("fix", "4 Fix now (Phase 1)", fix),
-            ("decide", "5 Decision", decide)]
+            ("decide", "5 Decision", decide), ("glossary", "Glossary", glossary)]
 
 
 def theme():
@@ -479,6 +506,16 @@ def theme():
                            "outspace": [{"color": solid(PAGE_BG), "transparency": 0}]}},
         },
     }
+
+
+NAV_H = 44
+
+
+def navigator(p):
+    """Thanh nút chuyển trang (Page navigator): trang đang xem tự được tô."""
+    return visual(f"{p}nav", 24, 100, 1232, 36, "pageNavigator", vco={
+        "background": [{"properties": {"show": lit("false")}}], "border": [{"properties": {"show": lit("false")}}]},
+        z=3)
 
 
 def report():
@@ -513,8 +550,12 @@ def report():
         pd_ = d / "pages" / pid
         write(pd_ / "page.json", json.dumps({
             "$schema": f"{SCHEMA}/item/report/definition/page/2.0.0/schema.json", "name": pid,
-            "displayName": disp, "displayOption": "FitToPage", "height": 720, "width": 1280}, indent=2))
-        for name, v in build(pid[:3] + "_"):
+            "displayName": disp, "displayOption": "FitToPage", "height": 720 + NAV_H, "width": 1280}, indent=2))
+        for name, v in build(pid[:3] + "_") + [navigator(pid[:3] + "_")]:
+            if name.endswith(("band", "head", "route", "date", "nav")):
+                pass
+            else:
+                v["position"]["y"] += NAV_H
             write(pd_ / "visuals" / name / "visual.json", json.dumps(v, indent=2, ensure_ascii=False))
 
 

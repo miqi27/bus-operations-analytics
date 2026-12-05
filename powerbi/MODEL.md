@@ -100,4 +100,8 @@ Dự án `BusOps.pbip` đã dựng sẵn bố cục này. Mỗi trang trả lờ
 4. **Fix now (Phase 1) – sửa gì ngay?** 4 thẻ Giai đoạn 1; 3 cột so sánh ca (tài xế, chi phí, giờ OT; tô đỏ hiện trạng, xanh ngọc tối ưu); cột số chuyến hiện tại/đề xuất theo giờ; ô rủi ro tuyển dụng và cách giảm. Có slicer.
 5. **Decision – nên chi tiền cho gì?** Cột ngang khách bị bỏ lại và vốn đầu tư theo phương án; bảng phương án; bảng quy mô đội tài xế; ô quyết định và bước tiếp theo.
 
+6. **Glossary** – định nghĩa thuật ngữ và giả định (bảng `glossary.csv`, sinh trong `export_powerbi.py`).
+
+Mọi trang có thanh điều hướng (Page navigator) dưới dải tiêu đề; đường đứt nét màu cam là mục tiêu (load factor 85% ở trang 2, trần OT 40 giờ ở trang 4).
+
 Trang 1 và 5 là kết quả kịch bản (tuần dự báo 01–07/12), không phụ thuộc slicer nên không đặt slicer.

@@ -17,3 +17,4 @@ ref table driver_pool
 ref table fleet_options
 ref table forecast_metrics
 ref table phase1
+ref table glossary

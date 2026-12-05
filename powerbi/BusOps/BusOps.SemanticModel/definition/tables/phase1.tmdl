@@ -30,6 +30,7 @@ table phase1
 		lineageTag: 32738117-058a-5213-b720-1f52d91ed308
 		summarizeBy: none
 		sourceColumn: scenario
+		sortByColumn: scenario_order
 
 	column working_per_day
 		dataType: int64

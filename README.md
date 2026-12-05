@@ -176,8 +176,9 @@ The report is built as a story. Each page answers one question, and the dark ban
 | 3 Demand outlook | Will demand ease on its own? | No; December is forecast at late-November level; forecast error 5.3% |
 | 4 Fix now (Phase 1) | What can we fix without buses? | Optimised rota: −11% driver cost, no overtime, but 166 drivers (hire in waves) |
 | 5 Decision | What should we fund? | Phase 1 now; 22 buses for R01/R02 (≈ 66 bn VND) in Phase 2 if demand keeps growing |
+| Glossary | What do the numbers mean? | Definitions and assumptions (load factor, left behind, cost units, driver pool, MAPE) |
 
-Colours are the same on every page: red = problem / today, teal = proposed fix or forecast, grey = other, orange = risk. Header numbers are computed from the data by `build_pbip.py`, so they stay in line with the charts.
+A navigation bar under the header jumps between pages and highlights the current one. Amber dashed lines mark targets (85% load factor, 40 h overtime cap). Colours are the same on every page: red = problem / today, teal = proposed fix or forecast, grey = other, orange = risk. Header numbers are computed from the data by `build_pbip.py`, so they stay in line with the charts.
 
 Screenshots from Power BI (simulated data):
 

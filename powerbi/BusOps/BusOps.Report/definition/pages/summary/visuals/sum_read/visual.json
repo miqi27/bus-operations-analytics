@@ -3,7 +3,7 @@
   "name": "sum_read",
   "position": {
     "x": 800,
-    "y": 234,
+    "y": 278,
     "z": 0,
     "width": 456,
     "height": 380
@@ -126,6 +126,25 @@
                   },
                   {
                     "value": "red = problem, teal = proposed fix, grey = other, orange = risk.",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#5B6577"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Terms and assumptions: ",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#1F2A44",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "see the Glossary page.",
                     "textStyle": {
                       "fontSize": "9pt",
                       "color": "#5B6577"

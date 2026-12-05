@@ -10,6 +10,7 @@ table forecast_metrics
 		lineageTag: 3ce088d6-6f85-5c72-aa48-0e9a3bae9228
 		summarizeBy: none
 		sourceColumn: model
+		sortByColumn: model_order
 
 	column route_id
 		dataType: string

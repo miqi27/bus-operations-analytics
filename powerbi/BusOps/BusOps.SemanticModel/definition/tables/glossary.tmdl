@@ -1,0 +1,38 @@
+table glossary
+	lineageTag: be66cbff-57d9-506d-9b98-f3c79ac882c4
+
+	column term_order
+		dataType: int64
+		formatString: #,0
+		lineageTag: 18975879-8f7d-5e64-a866-d36bd510e25f
+		summarizeBy: none
+		sourceColumn: term_order
+
+	column term
+		dataType: string
+		lineageTag: 8a124e17-818a-539f-8d52-1e4adb8bb096
+		summarizeBy: none
+		sourceColumn: term
+		sortByColumn: term_order
+
+	column definition
+		dataType: string
+		lineageTag: f65bcc01-f587-5535-ba2e-7abebc5316dd
+		summarizeBy: none
+		sourceColumn: definition
+
+	column pages
+		dataType: string
+		lineageTag: 519cd442-e388-5f7b-9ad1-4299a1ffa02a
+		summarizeBy: none
+		sourceColumn: pages
+
+	partition glossary = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(FolderPath & "glossary.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"term_order", Int64.Type}, {"term", type text}, {"definition", type text}, {"pages", type text}}, "en-US")
+				in
+				    Typed

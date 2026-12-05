@@ -29,6 +29,35 @@ LABELS = {
 }
 
 
+# Trang Glossary của dashboard: (thuật ngữ, định nghĩa, trang dùng).
+GLOSSARY = [
+    ("Simulated data", "All figures come from generate_data.py (seed 42). They are not a real operator's data.", "All"),
+    ("Load factor", "Passengers carried divided by seats offered. Seats and passengers are summed first, then "
+                    "divided (not an average of ratios).", "2"),
+    ("Peak hours", "6-8h and 16-18h departures.", "2, 4"),
+    ("Passengers left behind", "Passengers who wanted to board but could not because the bus was full "
+                               "(demand minus boarded).", "1, 2, 5"),
+    ("Left behind per day", "Total left behind divided by the number of days in the filter. Pages 1 and 5 use the "
+                            "1-7 Dec forecast week with the current fixed timetable (1,509/day); page 2 uses "
+                            "Jun-Nov history.", "1, 2, 5"),
+    ("On-time departure", "A trip that leaves no more than 3 minutes late.", "2"),
+    ("Forecast error (MAPE)", "Mean absolute percentage error of daily passengers on the 17-30 Nov test period. "
+                              "Lower is better.", "3"),
+    ("Driver cost (units)", "1 unit = one 8-hour shift. Overtime costs 1.5x; a split shift has a 10% premium.",
+     "1, 4"),
+    ("Rota", "How driver shifts are laid out over the day: current flat roster, manual continuous shifts, or the "
+             "optimised mix of continuous, split (at most 30%) and short shifts.", "4"),
+    ("Overtime cap", "At most 40 overtime hours per driver per month (26 working days).", "4"),
+    ("Driver pool", "Drivers on the payroll: drivers working per day x 7/6 (one day off a week) x 1.05 "
+                    "(5% absence).", "1, 4, 5"),
+    ("Bus transfer", "A bus moved to another route for the peak; it runs empty for 20 minutes first.", "1, 4, 5"),
+    ("Capex", "Up-front cost of buses: 3.0 bn VND per standard bus, 4.5 bn VND per larger bus (assumed prices).",
+     "5"),
+    ("Phase 1 / Phase 2", "Phase 1 = optimised rota plus shared buses, no new buses (0-3 months). Phase 2 = add "
+                          "buses where capacity still binds (6-18 months).", "1, 4, 5"),
+]
+
+
 def label(df, col):
     """Thêm cột <col>_label và <col>_order (thứ tự trong LABELS); mã lạ thì báo lỗi."""
     m = LABELS[col]
@@ -89,6 +118,8 @@ def main():
         "fleet_options": label(pd.read_csv(OUT / "fleet_options.csv"), "option"),
         "forecast_metrics": label(pd.read_csv(OUT / "forecast_metrics.csv"), "model"),   # route_id có TOTAL: không nối
         "phase1": label(pd.read_csv(OUT / "phase1.csv"), "scenario"),
+        "glossary": pd.DataFrame(GLOSSARY, columns=["term", "definition", "pages"]).rename_axis("term_order")
+                      .reset_index(),
     }
     # Tự kiểm tra khoá: mọi ngày/tuyến trong bảng sự kiện đều có trong bảng chiều.
     for name in ("fact_trips", "fact_hourly", "forecast", "schedule_proposal"):
