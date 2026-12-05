@@ -1,0 +1,7 @@
+pandas>=2.0
+numpy>=1.24
+statsmodels>=0.14
+matplotlib>=3.7
+openpyxl>=3.1
+# PuLP 2.x bundles the CBC solver; PuLP 4.x does not.
+pulp>=2.8,<3

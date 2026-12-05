@@ -1,0 +1,7 @@
+﻿date,plan,drivers,paid_hours,overtime_hours,ot_hours_per_driver_month,ot_cap_month,idle_hours,cost,pct_hours_covered
+2026-12-01,1_hien_trang,88,989,285,84.2,40,123,141.4,80.0
+2026-12-01,2_thu_cong_ca_lien,183,1464,0,0.0,40,590,183.0,100.0
+2026-12-01,3_toi_uu,130,940,0,0.0,40,66,121.4,100.0
+2026-12-06,1_hien_trang,88,987,283,83.6,40,270,141.1,100.0
+2026-12-06,2_thu_cong_ca_lien,153,1224,0,0.0,40,507,153.0,100.0
+2026-12-06,3_toi_uu,107,772,0,0.0,40,55,99.6,100.0

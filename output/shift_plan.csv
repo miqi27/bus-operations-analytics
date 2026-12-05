@@ -1,0 +1,46 @@
+﻿date,shift_id,type,driving_hours,drivers
+2026-12-01,C05b08,continuous,5h 6h 7h 9h 10h 11h 12h,2
+2026-12-01,C05b09,continuous,5h 6h 7h 8h 10h 11h 12h,4
+2026-12-01,C06b09,continuous,6h 7h 8h 10h 11h 12h 13h,6
+2026-12-01,C06b10,continuous,6h 7h 8h 9h 11h 12h 13h,1
+2026-12-01,C08b11,continuous,8h 9h 10h 12h 13h 14h 15h,2
+2026-12-01,C08b12,continuous,8h 9h 10h 11h 13h 14h 15h,9
+2026-12-01,C09b13,continuous,9h 10h 11h 12h 14h 15h 16h,5
+2026-12-01,C10b14,continuous,10h 11h 12h 13h 15h 16h 17h,3
+2026-12-01,C11b15,continuous,11h 12h 13h 14h 16h 17h 18h,9
+2026-12-01,C13b16,continuous,13h 14h 15h 17h 18h 19h 20h,10
+2026-12-01,C14b18,continuous,14h 15h 16h 17h 19h 20h 21h,6
+2026-12-01,C15b19,continuous,15h 16h 17h 18h 20h 21h 22h,6
+2026-12-01,C17b21,continuous,17h 18h 19h 20h 22h 23h 0h,3
+2026-12-01,S05+16,split,5h 6h 7h 8h 16h 17h 18h 19h,2
+2026-12-01,S05+18,split,5h 6h 7h 8h 18h 19h 20h 21h,3
+2026-12-01,S06+19,split,6h 7h 8h 9h 19h 20h 21h 22h,11
+2026-12-01,S06+20,split,6h 7h 8h 9h 20h 21h 22h 23h,4
+2026-12-01,S07+16,split,7h 8h 9h 10h 16h 17h 18h 19h,15
+2026-12-01,S07+20,split,7h 8h 9h 10h 20h 21h 22h 23h,3
+2026-12-01,S08+18,split,8h 9h 10h 11h 18h 19h 20h 21h,1
+2026-12-01,K08,short,8h 9h 10h 11h,2
+2026-12-01,K09,short,9h 10h 11h 12h,10
+2026-12-01,K18,short,18h 19h 20h 21h,13
+2026-12-06,C05b08,continuous,5h 6h 7h 9h 10h 11h 12h,5
+2026-12-06,C05b09,continuous,5h 6h 7h 8h 10h 11h 12h,5
+2026-12-06,C06b09,continuous,6h 7h 8h 10h 11h 12h 13h,3
+2026-12-06,C07b11,continuous,7h 8h 9h 10h 12h 13h 14h,4
+2026-12-06,C08b11,continuous,8h 9h 10h 12h 13h 14h 15h,2
+2026-12-06,C09b12,continuous,9h 10h 11h 13h 14h 15h 16h,1
+2026-12-06,C11b15,continuous,11h 12h 13h 14h 16h 17h 18h,7
+2026-12-06,C13b16,continuous,13h 14h 15h 17h 18h 19h 20h,11
+2026-12-06,C14b17,continuous,14h 15h 16h 18h 19h 20h 21h,3
+2026-12-06,C15b18,continuous,15h 16h 17h 19h 20h 21h 22h,7
+2026-12-06,C15b19,continuous,15h 16h 17h 18h 20h 21h 22h,3
+2026-12-06,C16b20,continuous,16h 17h 18h 19h 21h 22h 23h,2
+2026-12-06,C17b21,continuous,17h 18h 19h 20h 22h 23h 0h,2
+2026-12-06,S06+14,split,6h 7h 8h 9h 14h 15h 16h 17h,1
+2026-12-06,S06+19,split,6h 7h 8h 9h 19h 20h 21h 22h,3
+2026-12-06,S07+16,split,7h 8h 9h 10h 16h 17h 18h 19h,12
+2026-12-06,S08+18,split,8h 9h 10h 11h 18h 19h 20h 21h,15
+2026-12-06,K06,short,6h 7h 8h 9h,11
+2026-12-06,K09,short,9h 10h 11h 12h,2
+2026-12-06,K10,short,10h 11h 12h 13h,1
+2026-12-06,K17,short,17h 18h 19h 20h,2
+2026-12-06,K20,short,20h 21h 22h 23h,5

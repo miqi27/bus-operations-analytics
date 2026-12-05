@@ -1,0 +1,6 @@
+﻿route_id,route_name,length_km,num_stops,fare_vnd,capacity,fleet,drivers,trips_per_day
+R01,Bến Thành - Suối Tiên,22.5,38,7000,80,20,30,102
+R02,Chợ Lớn - Tân Sơn Nhất,16.0,28,7000,80,13,20,85
+R03,Bến xe Miền Tây - Quận 7,12.5,22,6000,60,9,14,68
+R04,Gò Vấp - Thủ Đức,18.0,30,6000,60,12,18,68
+R05,Củ Chi - An Sương,30.0,34,9000,50,14,21,51
